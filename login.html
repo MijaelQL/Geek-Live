@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" /> <!-- Define la codificación de caracteres (UTF-8) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Asegura que el sitio sea adaptable en móviles -->
+  <link rel="icon" href="IMG/Geek.png" type="image/x-icon">
+  
+  <!-- Título que aparece en la pestaña del navegador -->
+  <title>Iniciar sesión — GEEK LIVE</title>
+
+  <!-- Vincula la hoja de estilos principal -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Carga el archivo de lógica de autenticación (maneja login y registro) -->
+  <script defer src="auth.js"></script>
+</head>
+
+<!-- Cuerpo principal con clase especial para aplicar fondo animado -->
+<body class="login-body">
+
+  <!-- Contenedor principal del formulario de autenticación -->
+  <div class="login-wrapper">
+    <!-- Logo o nombre del sistema -->
+    <h1 class="brand colorful">GEEK LIVE</h1>
+
+    <!-- Contenedor de pestañas y formularios -->
+    <div class="tab-container">
+      
+      <!-- ======= PESTAÑAS SUPERIORES ======= -->
+      <!-- Permiten cambiar entre las vistas de “Iniciar sesión” y “Registrarse” -->
+      <div class="tabs">
+        <button class="tab active" id="tab-login">Iniciar sesión</button> <!-- Pestaña activa por defecto -->
+        <button class="tab" id="tab-register">Registrarse</button> <!-- Pestaña secundaria -->
+      </div>
+
+      <!-- ======= FORMULARIO DE LOGIN ======= -->
+      <!-- Visible por defecto -->
+      <form id="loginForm" class="form-tab active" autocomplete="off">
+        <!-- Campo para el correo del usuario -->
+        <input type="email" id="loginEmail" placeholder="Correo electrónico" required />
+        <!-- Campo para la contraseña -->
+        <input type="password" id="loginPass" placeholder="Contraseña" required />
+        <!-- Botón de envío -->
+        <button type="submit" class="primary full">Entrar</button>
+      </form>
+
+      <!-- ======= FORMULARIO DE REGISTRO ======= -->
+      <!-- Oculto inicialmente; se muestra al cambiar de pestaña -->
+      <form id="registerForm" class="form-tab" autocomplete="off">
+        <!-- Campo para el nombre completo -->
+        <input type="text" id="regName" placeholder="Nombre completo" required />
+        <!-- Campo para el correo del nuevo usuario -->
+        <input type="email" id="regEmail" placeholder="Correo electrónico" required />
+        <!-- Campo para definir la contraseña -->
+        <input type="password" id="regPass" placeholder="Contraseña" required />
+        <!-- Botón de envío -->
+        <button type="submit" class="secondary full">Crear cuenta</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

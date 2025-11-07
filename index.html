@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" /> <!-- Define la codificación de caracteres (UTF-8) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Asegura diseño adaptable -->
+  <title>GEEK LIVE — Panel principal</title> <!-- Título que aparece en la pestaña del navegador -->
+  <link rel="icon" href="IMG/Geek.png" type="image/x-icon">
+
+  <!-- Enlace a la hoja de estilos principal -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Carga del script principal (defer = esperar a que cargue el HTML antes de ejecutar) -->
+  <script defer src="app.js"></script>
+</head>
+
+<!-- Cuerpo principal con clase especial para el fondo colorido -->
+<body class="index-body">
+
+  <!-- ======= ENCABEZADO ======= -->
+  <header class="site-header colorful">
+    <div class="container header-flex">
+      <!-- Nombre o marca del sistema -->
+      <h1 class="brand colorful">GEEK LIVE</h1>
+
+      <!-- Información del usuario y botón de cierre de sesión -->
+      <div class="user-info">
+        <span id="welcomeUser">Bienvenido</span> <!-- Se actualiza dinámicamente con el nombre del usuario -->
+        <button id="logoutBtn" class="secondary">Cerrar sesión</button> <!-- Botón que cierra sesión -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ======= CONTENIDO PRINCIPAL ======= -->
+  <main class="container main-tabs">
+    
+    <!-- PESTAÑAS DE NAVEGACIÓN -->
+    <div class="tabs">
+      <!-- Botón activo por defecto: muestra todos los eventos -->
+      <button class="tab active" id="tab-all">Eventos disponibles</button>
+      <!-- Botón alternativo: muestra solo los eventos a los que el usuario está inscrito -->
+      <button class="tab" id="tab-mine">Mis eventos inscritos</button>
+    </div>
+
+    <!-- ======= SECCIÓN: TODOS LOS EVENTOS ======= -->
+    <section id="panel-all" class="tab-content active" aria-labelledby="tab-all">
+      <!-- Contenedor donde se renderiza la lista de eventos desde app.js -->
+      <div id="eventList" class="list" role="list"></div>
+      <!-- Mensaje que aparece si no hay eventos -->
+      <div id="empty" class="empty" hidden>No hay eventos que mostrar.</div>
+    </section>
+
+    <!-- ======= SECCIÓN: MIS EVENTOS INSCRITOS ======= -->
+    <section id="panel-mine" class="tab-content" aria-labelledby="tab-mine">
+      <!-- Lista de eventos a los que el usuario está inscrito -->
+      <div id="myEvents" class="list" role="list"></div>
+      <!-- Mensaje que aparece si el usuario no tiene eventos inscritos -->
+      <div id="emptyMine" class="empty" hidden>No estás inscrito en ningún evento.</div>
+    </section>
+
+    <!-- ======= PANEL LATERAL ======= -->
+    <aside class="panel side">
+      <h2>Mi perfil</h2>
+      
+      <!-- Muestra información del usuario logueado -->
+      <div class="profile">
+        <label>Usuario actual</label>
+        <!-- Campo de texto de solo lectura con el nombre del usuario -->
+        <input id="username" type="text" readonly />
+      </div>
+
+      <!-- Formulario para crear nuevos eventos (solo demo local, no persistente) -->
+      <h3>Agregar evento (demo)</h3>
+      <form id="addEventForm" class="form" aria-label="Agregar evento demo">
+        <!-- Campos para los datos del evento -->
+        <input id="eName" placeholder="Nombre" required />
+        <input id="eDate" type="date" required />
+        <input id="eLoc" placeholder="Ubicación" required />
+        <input id="eCat" placeholder="Categoría" required />
+        <button type="submit" class="primary">Crear evento</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- ======= PLANTILLA DE TARJETA DE EVENTO ======= -->
+  <!-- Se usa como modelo para clonar dinámicamente cada evento -->
+  <template id="cardTpl">
+    <div class="event-card" role="listitem">
+      <div class="card-main">
+        <!-- Nombre del evento -->
+        <h3 class="ev-name"></h3>
+        <!-- Fecha y ubicación -->
+        <div class="meta">
+          <time class="ev-date"></time> · <span class="ev-loc"></span>
+        </div>
+        <!-- Categoría del evento -->
+        <div class="badge ev-cat"></div>
+      </div>
+      <div class="card-actions">
+        <!-- Botón para mostrar detalles del evento -->
+        <button class="detail">Detalles</button>
+        <!-- Botón para inscribirse o cancelar inscripción -->
+        <button class="toggle">Inscribirme</button>
+      </div>
+    </div>
+  </template>
+
+  <!-- ======= TOAST / MENSAJES TEMPORALES ======= -->
+  <!-- Se usa para mostrar notificaciones de acciones -->
+  <div id="toast" aria-live="polite" class="toast" hidden></div>
+
+</body>
+</html>
